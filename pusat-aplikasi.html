@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Pusat Aplikasi</title>
+    <style>
+      :root {
+        --bg: #0f1216;
+        --bg-soft: #161b21;
+        --card: #1a2027;
+        --card-hover: #212932;
+        --line: #2a333d;
+        --text: #eef2f6;
+        --muted: #9aa7b4;
+        --accent: #f5b942;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 18px 40px;
+      }
+
+      header { margin-bottom: 22px; }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .salam {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .cari {
+        position: relative;
+        margin-bottom: 26px;
+      }
+      .cari svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .cari input {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 16px 12px 44px;
+        font-size: 16px;
+        color: var(--text);
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        outline: none;
+      }
+      .cari input::placeholder { color: var(--muted); }
+      .cari input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.18);
+      }
+
+      section { margin-bottom: 30px; }
+      .judul-kelompok {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .judul-kelompok::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 12px;
+      }
+      @media (max-width: 420px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+
+      .kartu {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 84px;
+        padding: 16px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--text);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .kartu:hover, .kartu:focus-visible {
+        background: var(--card-hover);
+        outline: none;
+      }
+      .kartu:active { transform: scale(0.985); }
+
+      .ikon {
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ikon svg { width: 28px; height: 28px; }
+
+      .isi { flex: 1 1 auto; min-width: 0; }
+      .nama {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .ket {
+        display: block;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .panah {
+        flex: 0 0 auto;
+        color: var(--muted);
+        width: 20px;
+        height: 20px;
+      }
+
+      .kosong {
+        display: none;
+        text-align: center;
+        color: var(--muted);
+        padding: 34px 16px;
+        font-size: 15px;
+        background: var(--bg-soft);
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+      }
+      .kosong.tampil { display: block; }
+
+      footer {
+        margin-top: 8px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+      .sembunyi { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Pusat Aplikasi</h1>
+        <p class="salam">Semua aplikasi Tuan dalam satu tempat.</p>
+      </header>
+
+      <div class="cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="kotakCari" type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi" autocomplete="off" />
+      </div>
+
+      <main id="daftar">
+        <!-- KEUANGAN -->
+        <section data-kelompok>
+          <h2 class="judul-kelompok">Keuangan</h2>
+          <div class="grid">
+            <a class="kartu" href="https://rahmad-travel.github.io/catatan-kredit/" data-nama="catatan kredit cicilan">
+              <span class="ikon" style="background:rgba(244,114,114,.16);color:#f87171">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Catatan Kredit</span>
+                <span class="ket">Cicilan Rp3.927.000/bulan, sisa &amp; riwayat bayar</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+
+            <a class="kartu" href="https://rahmad-travel.github.io/catatan-pengeluaran/" data-nama="catatan pengeluaran pemasukan uang">
+              <span class="ikon" style="background:rgba(52,211,153,.16);color:#34d399">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h14v4"/><path d="M4 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><circle cx="16.5" cy="14" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Catatan Pengeluaran</span>
+                <span class="ket">Pengeluaran &amp; pemasukan bulanan, scan struk, catat suara</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+
+            <a class="kartu" href="https://rahmad-travel.github.io/brankas-akun/" data-nama="brankas akun kata sandi password email">
+              <span class="ikon" style="background:rgba(251,191,36,.16);color:#fbbf24">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Brankas Akun</span>
+                <span class="ket">Simpan email &amp; kata sandi akun (YouTube, TikTok, Facebook)</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- USAHA -->
+        <section data-kelompok>
+          <h2 class="judul-kelompok">Usaha</h2>
+          <div class="grid">
+            <a class="kartu" href="https://rahmad-travel.github.io/kasir-grosir/" data-nama="kasir grosir toko pom mini">
+              <span class="ikon" style="background:rgba(45,212,191,.16);color:#2dd4bf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="21" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Kasir Grosir</span>
+                <span class="ket">Kasir toko grosir &amp; pom mini: produk, transaksi, saldo</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+
+            <a class="kartu" href="https://rahmad-travel.github.io/tiket-travel/" data-nama="tiket travel azirah e-tiket">
+              <span class="ikon" style="background:rgba(96,165,250,.16);color:#60a5fa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Tiket Travel</span>
+                <span class="ket">Buat e-tiket CV. AZIRAH TRAVEL + unduh PDF</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+
+            <a class="kartu" href="https://rahmad-travel.github.io/travel-pekanbaru-buton/" data-nama="website travel pekanbaru buton promosi">
+              <span class="ikon" style="background:rgba(56,189,248,.16);color:#38bdf8">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Website Travel</span>
+                <span class="ket">Website promosi Travel Pekanbaru–Buton</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+
+            <a class="kartu" href="https://rahmad-travel.github.io/undangan-pernikahan-online/" data-nama="undangan pernikahan online nikah wedding">
+              <span class="ikon" style="background:rgba(244,114,182,.16);color:#f472b6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 8.1 5c1.6 0 3 .8 3.9 2A4.4 4.4 0 0 1 15.9 5a4.6 4.6 0 0 1 4.6 4.6c0 3.6-3.5 6.9-8.5 10.9Z"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Undangan Pernikahan Online</span>
+                <span class="ket">Contoh undangan &amp; jasa undangan online</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- KANTOR DESA -->
+        <section data-kelompok>
+          <h2 class="judul-kelompok">Kantor Desa</h2>
+          <div class="grid">
+            <a class="kartu" href="https://rahmad-travel.github.io/arsip-surat-desa/" data-nama="arsip surat desa teratak buluh kantor">
+              <span class="ikon" style="background:rgba(251,146,60,.16);color:#fb923c">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5V18A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V7Z"/><path d="M3.5 10.5h17"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Arsip &amp; Surat Desa</span>
+                <span class="ket">Arsip surat masuk/keluar &amp; buat surat Desa Teratak Buluh</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- KONTEN -->
+        <section data-kelompok>
+          <h2 class="judul-kelompok">Konten</h2>
+          <div class="grid">
+            <a class="kartu" href="https://rahmad-travel.github.io/ceklis-konten/" data-nama="ceklis konten checklist evaluasi youtube tiktok">
+              <span class="ikon" style="background:rgba(163,230,53,.16);color:#a3e635">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 2.5 2.5L11 10.5"/><path d="M13.5 6.5H20M13.5 12H20M13.5 17.5H20"/><path d="m4 19 2.5 2.5L11 17" transform="translate(0 -2.5)"/></svg>
+              </span>
+              <span class="isi">
+                <span class="nama">Ceklis Konten</span>
+                <span class="ket">Ceklis konten harian &amp; evaluasi konsistensi bulanan</span>
+              </span>
+              <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <p class="kosong" id="tidakAda">Tidak ada aplikasi yang cocok dengan pencarian itu.</p>
+      </main>
+
+      <footer>
+        Tiap aplikasi menyimpan datanya di perangkat yang dipakai membukanya.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var input = document.getElementById('kotakCari');
+        var kartu = Array.prototype.slice.call(document.querySelectorAll('.kartu'));
+        var kelompok = Array.prototype.slice.call(document.querySelectorAll('[data-kelompok]'));
+        var kosong = document.getElementById('tidakAda');
+
+        function saring() {
+          var q = input.value.trim().toLowerCase();
+          var ada = 0;
+          kartu.forEach(function (k) {
+            var nama = (k.querySelector('.nama').textContent + ' ' + (k.getAttribute('data-nama') || '')).toLowerCase();
+            var cocok = !q || nama.indexOf(q) !== -1;
+            k.classList.toggle('sembunyi', !cocok);
+            if (cocok) ada++;
+          });
+          kelompok.forEach(function (g) {
+            var terlihat = g.querySelectorAll('.kartu:not(.sembunyi)').length > 0;
+            g.classList.toggle('sembunyi', !terlihat);
+          });
+          kosong.classList.toggle('tampil', ada === 0);
+        }
+
+        input.addEventListener('input', saring);
+      })();
+    </script>
+  </body>
+</html>
